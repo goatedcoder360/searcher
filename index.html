@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Search</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    input {
+      width: 65%;
+      padding: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 8px 12px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 500px;
+      margin-top: 20px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Open any link</h2>
+
+  <input id="urlInput" type="text" placeholder="https://example.com">
+  <button onclick="loadIframe()">Open</button>
+  <button onclick="goFullscreen()">Fullscreen</button>
+
+  <iframe id="iframe" src="about:blank"></iframe>
+
+  <script>
+    function loadIframe() {
+      let url = document.getElementById("urlInput").value.trim();
+      if (!url) return;
+
+      if (!url.startsWith("http://") && !url.startsWith("https://")) {
+        url = "https://" + url;
+      }
+
+      document.getElementById("iframe").src = url;
+    }
+
+    function goFullscreen() {
+      const iframe = document.getElementById("iframe");
+
+      if (iframe.requestFullscreen) {
+        iframe.requestFullscreen();
+      } else if (iframe.webkitRequestFullscreen) { // Safari
+        iframe.webkitRequestFullscreen();
+      } else if (iframe.msRequestFullscreen) { // IE
+        iframe.msRequestFullscreen();
+      }
+    }
+  </script>
+
+</body>
+</html>
